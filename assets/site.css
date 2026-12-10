@@ -151,9 +151,7 @@ h1 {
 }
 .petal {
   position: absolute;
-  transition:
-    filter 0.4s ease,
-    transform 0.4s ease;
+  transition: filter 0.4s ease;
 }
 .petal img {
   display: block;
@@ -166,12 +164,8 @@ h1 {
 .p06 { left: 0.633%; top: 18.785%; width: 54.43%; height: 47.514%; }
 .p01 { left: 26.899%; top: 0%; width: 43.038%; height: 57.735%; }
 .p04 { left: 30.063%; top: 41.16%; width: 42.722%; height: 58.564%; }
-.petals.is-active .petal {
-  transform: rotate(1deg);
-}
-.petals .petal.is-on {
+.petal.is-on {
   filter: brightness(0.02);
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

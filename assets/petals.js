@@ -1,4 +1,4 @@
-// Hover a petal of the logo mark: it turns black and the others rotate slightly.
+// Hover a petal of the logo mark: it turns black.
 // Petal images overlap, so the hovered petal is found by alpha hit-testing.
 (() => {
   const root = document.querySelector(".petals");
@@ -39,7 +39,6 @@
     if (petal === current) return;
     current?.classList.remove("is-on");
     petal?.classList.add("is-on");
-    root.classList.toggle("is-active", petal !== null);
     current = petal;
   };
 
