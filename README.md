@@ -8,6 +8,8 @@ The custom domain is set in the repo's Pages settings (Settings → Pages → Cu
 - `privacy-policy/`, `terms-of-service/`, `benchmark/`
 - `assets/`: shared CSS, logos, favicons, OG image
 
+After changing anything in `assets/*.css` or `assets/*.js`, run `./scripts/version-assets.sh` before committing. It adds a content hash to the asset URLs so visitors don't get a stale cached copy (GitHub Pages caches for 10 minutes).
+
 Preview locally:
 
 ```bash
