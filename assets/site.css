@@ -144,21 +144,39 @@ h1 {
   justify-content: center;
   color: var(--fg);
 }
-.hero-art img {
-  width: min(100%, 440px);
-  height: auto;
-  animation: spin 90s linear infinite;
+.petals {
+  position: relative;
+  width: 240px;
+  aspect-ratio: 316 / 362;
 }
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.petal {
+  position: absolute;
+  transition:
+    filter 0.4s ease,
+    transform 0.4s ease;
+}
+.petal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.p02 { left: 31.329%; top: 19.89%; width: 67.405%; height: 31.215%; }
+.p05 { left: 1.899%; top: 48.066%; width: 63.608%; height: 32.32%; }
+.p03 { left: 45.886%; top: 33.702%; width: 53.797%; height: 47.79%; }
+.p06 { left: 0.633%; top: 18.785%; width: 54.43%; height: 47.514%; }
+.p01 { left: 26.899%; top: 0%; width: 43.038%; height: 57.735%; }
+.p04 { left: 30.063%; top: 41.16%; width: 42.722%; height: 58.564%; }
+.petals.is-active .petal {
+  transform: rotate(1deg);
+}
+.petals .petal.is-on {
+  filter: brightness(0.02);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-art img {
-    animation: none;
+  .petal {
+    transition: none;
   }
 }
 
@@ -170,8 +188,8 @@ h1 {
   .hero-art {
     order: -1;
   }
-  .hero-art img {
-    width: 160px;
+  .petals {
+    width: 140px;
   }
 }
 
