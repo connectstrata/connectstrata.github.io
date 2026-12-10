@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Transformation Benchmark | Strata</title>
+  <link rel="canonical" href="https://connectstrata.com/benchmark">
+  <link rel="icon" href="/assets/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" aria-label="Strata home"><img src="/assets/logo.svg" alt="Strata" width="103" height="28"></a>
+  </header>
+
+  <main class="prose prose-wide">
+    <h1>Data Transformation Benchmark</h1>
+    
+<p class="lede">Can LLMs reliably work with SaaS APIs?</p>
+<p>Data transformations are the heart of any integration. A good integration developer builds an implicit mental model for each system and creates reliable data pipelines that handle data in all its glorious messiness. LLMs are increasingly capable software developers, but are they able to produce the same high quality data transformations in real-world integration scenarios?</p>
+<p>We built an evaluation suite that tests LLMs on 10 real-world data transformation scenarios spanning popular MarTech platforms like Shopify, Salesforce, HubSpot, Braze, Klaviyo, and more. Each scenario requires the model to read source and target JSON schemas, interpret natural-language mapping instructions, and produce a working transformation that passes strict schema validation.</p>
+<h2>Results</h2>
+<p>Each model generates a transformation between real-world API schemas, evaluated against a known-correct output across 10 test cases.</p>
+<div class="bench">
+<section class="bench-card" aria-labelledby="bench-js">
+  <header><h3 id="bench-js">JavaScript</h3><span class="tag">imperative</span></header>
+  <table>
+    <thead><tr><th scope="col"><span class="visually-hidden">Test case</span></th><th scope="col">Sonnet 4.5<small>Anthropic</small></th></tr></thead>
+    <tbody>
+      <tr><th scope="row" title="Punchh Coupon Issuance Webhook → Iterable API Event"><span class="num">01</span><span class="src">Punchh Coupon</span><span class="arrow">→</span><span class="dst">Iterable Event</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="HubSpot API Contact → Braze API User"><span class="num">02</span><span class="src">HubSpot Contact</span><span class="arrow">→</span><span class="dst">Braze User</span></th><td class="fail"><span aria-hidden="true">✕</span><span class="visually-hidden">Fail</span></td></tr>
+      <tr><th scope="row" title="Shopify Customer Created Webhook → Constant Contact Contact"><span class="num">03</span><span class="src">Shopify Customer</span><span class="arrow">→</span><span class="dst">CC Contact</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Punchh Coupon Issuance Webhook → Iterable API Event"><span class="num">04</span><span class="src">Punchh Coupon</span><span class="arrow">→</span><span class="dst">Iterable Event</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Shopify Order Fulfilled Webhook; Shopify Customer Created Webhook → Klaviyo API Profile"><span class="num">05</span><span class="src">Multi-source (2)</span><span class="arrow">→</span><span class="dst">Klaviyo Profile</span></th><td class="fail"><span aria-hidden="true">✕</span><span class="visually-hidden">Fail</span></td></tr>
+      <tr><th scope="row" title="HubSpot API Contact; HubSpot Contact Created Webhook; Salesforce API Account; Salesforce API Contact; Punchh Coupon Issuance Webhook → Iterable API User"><span class="num">06</span><span class="src">Multi-source (5)</span><span class="arrow">→</span><span class="dst">Iterable User</span></th><td class="fail"><span aria-hidden="true">✕</span><span class="visually-hidden">Fail</span></td></tr>
+      <tr><th scope="row" title="Salesforce API Contact → Mailchimp API List Member"><span class="num">07</span><span class="src">Salesforce Contact</span><span class="arrow">→</span><span class="dst">Mailchimp Member</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Punchh Coupon Issuance Webhook → Klaviyo API Event"><span class="num">08</span><span class="src">Punchh Coupon</span><span class="arrow">→</span><span class="dst">Klaviyo Event</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Punchh Coupon Issuance Webhook → Braze API User"><span class="num">09</span><span class="src">Punchh Coupon</span><span class="arrow">→</span><span class="dst">Braze User</span></th><td class="fail"><span aria-hidden="true">✕</span><span class="visually-hidden">Fail</span></td></tr>
+      <tr><th scope="row" title="Salesforce API Account; Salesforce API Contact; Salesforce API Opportunities → Constant Contact Contact"><span class="num">10</span><span class="src">Multi-source (3)</span><span class="arrow">→</span><span class="dst">CC Contact</span></th><td class="fail"><span aria-hidden="true">✕</span><span class="visually-hidden">Fail</span></td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Pass rate</th><td><strong>50%</strong><span class="bar"><span style="width:50%"></span></span></td></tr></tfoot>
+  </table>
+</section>
+<section class="bench-card" aria-labelledby="bench-ss">
+  <header><h3 id="bench-ss">StrataSpec</h3><span class="tag">declarative</span></header>
+  <table>
+    <thead><tr><th scope="col"><span class="visually-hidden">Test case</span></th><th scope="col">Sonnet 4.5<small>Anthropic</small></th></tr></thead>
+    <tbody>
+      <tr><th scope="row" title="Punchh Coupon Issuance Webhook → Iterable API Event"><span class="num">01</span><span class="src">Punchh Coupon</span><span class="arrow">→</span><span class="dst">Iterable Event</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="HubSpot API Contact → Braze API User"><span class="num">02</span><span class="src">HubSpot Contact</span><span class="arrow">→</span><span class="dst">Braze User</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Shopify Customer Created Webhook → Constant Contact Contact"><span class="num">03</span><span class="src">Shopify Customer</span><span class="arrow">→</span><span class="dst">CC Contact</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Punchh Coupon Issuance Webhook → Iterable API Event"><span class="num">04</span><span class="src">Punchh Coupon</span><span class="arrow">→</span><span class="dst">Iterable Event</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Shopify Order Fulfilled Webhook; Shopify Customer Created Webhook → Klaviyo API Profile"><span class="num">05</span><span class="src">Multi-source (2)</span><span class="arrow">→</span><span class="dst">Klaviyo Profile</span></th><td class="fail"><span aria-hidden="true">✕</span><span class="visually-hidden">Fail</span></td></tr>
+      <tr><th scope="row" title="HubSpot API Contact; HubSpot Contact Created Webhook; Salesforce API Account; Salesforce API Contact; Punchh Coupon Issuance Webhook → Iterable API User"><span class="num">06</span><span class="src">Multi-source (5)</span><span class="arrow">→</span><span class="dst">Iterable User</span></th><td class="fail"><span aria-hidden="true">✕</span><span class="visually-hidden">Fail</span></td></tr>
+      <tr><th scope="row" title="Salesforce API Contact → Mailchimp API List Member"><span class="num">07</span><span class="src">Salesforce Contact</span><span class="arrow">→</span><span class="dst">Mailchimp Member</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Punchh Coupon Issuance Webhook → Klaviyo API Event"><span class="num">08</span><span class="src">Punchh Coupon</span><span class="arrow">→</span><span class="dst">Klaviyo Event</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Punchh Coupon Issuance Webhook → Braze API User"><span class="num">09</span><span class="src">Punchh Coupon</span><span class="arrow">→</span><span class="dst">Braze User</span></th><td class="pass"><span aria-hidden="true">✓</span><span class="visually-hidden">Pass</span></td></tr>
+      <tr><th scope="row" title="Salesforce API Account; Salesforce API Contact; Salesforce API Opportunities → Constant Contact Contact"><span class="num">10</span><span class="src">Multi-source (3)</span><span class="arrow">→</span><span class="dst">CC Contact</span></th><td class="fail"><span aria-hidden="true">✕</span><span class="visually-hidden">Fail</span></td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Pass rate</th><td><strong>70%</strong><span class="bar"><span style="width:70%"></span></span></td></tr></tfoot>
+  </table>
+</section>
+
+</div>
+<p class="bench-note">Model: <code>claude-sonnet-4-5-20250929</code></p>
+  </main>
+
+  <footer class="site-footer">
+    <span class="copyright">© 2026 Connect Strata, Inc.</span>
+    <a href="/benchmark">Benchmark</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/terms-of-service">Terms of Service</a>
+  </footer>
+</body>
+</html>
+
